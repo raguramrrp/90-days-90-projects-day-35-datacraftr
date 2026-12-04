@@ -28,7 +28,7 @@ Machine learning models fail more often due to noisy labels, duplicate samples, 
 
 ---
 
-## 4. Platform Screenshots (6 Main Features)
+## 4. Platform Screenshots
 
 ### 4.1 Real-Time Analytics Dashboard
 Tracks projects, annotated/reviewed samples, quality score gauge, class distribution donut, progress curve, recent projects, and pending annotation tasks directly from database records.
@@ -99,19 +99,43 @@ Open **http://127.0.0.1:5173** (API Swagger docs: **http://127.0.0.1:8000/docs**
 
 ---
 
-## 6. Architecture Overview
+## 6. Architecture & Data Flow
 
 ```
-React 18 + TypeScript + Vite (Port 5173)
-   ├── Tailwind CSS (Dark Navy Glass UI)
-   ├── Zustand + TanStack React Query
-   └── Recharts + SVG Normalized Coordinate Canvas
-          │
-          ▼  REST API (/api/v1, JWT Bearer Auth + RBAC)
-FastAPI + SQLAlchemy 2.0 + Alembic (Port 8000)
-   ├── Services: Importer, AI Engine, Quality Engine, Export Engine, Version Engine
-   ├── Storage Abstraction: StorageBackend -> LocalStorageBackend (data/storage/)
-   └── Database: SQLite (default Windows quickstart) or PostgreSQL (via DATABASE_URL)
+   [ Upload Datasets (JPG / PNG / WEBP / TIFF / TXT / CSV / JSON / JSONL / ZIP) ]
+                                        │
+                                        ▼
+               [ Validation, Column Mapping & Duplicate Check ]
+               ├── Pillow Image Verification & 64-bit Perceptual dHash
+               ├── SHA-256 Deduplication & Zip-Slip / Size Guard
+               └── LocalStorageBackend (data/storage/) Abstraction
+                                        │
+                                        ▼
+                 [ Interactive Image & Text Annotation Workspaces ]
+                 ├── Image SVG Canvas (BBox, Polygon, Mask, Point, Resize/Move)
+                 └── Text Span Engine (Exact Character-Offset NER, Sentiment, Class)
+                                        │
+                                        ▼
+                       [ Local AI Pre-Annotation Engine ]
+                       ├── PyTorch FasterRCNN (Object Detection)
+                       ├── Hugging Face Transformers (NER & Sentiment)
+                       └── scikit-learn TF-IDF + LogisticRegression (Offline)
+                                        │
+                                        ▼
+                   [ Human Review Queue & Dataset Quality Engine ]
+                   ├── RBAC Review Gate (Approve / Reject / Correction)
+                   └── Duplicate, BBox, Overlap, Span & Imbalance Checks
+                                        │
+                                        ▼
+              [ Dataset Versioning (v1.0+) & Validated Export Centre ]
+              ├── Immutable Manifest Snapshots, Diffs & Safe Restore
+              └── COCO JSON, YOLO, Pascal VOC, JSON, JSONL & CSV Bundles
+                                        │
+                                        ▼
+        [ FastAPI + SQLAlchemy 2.0 + Alembic <-> SQLite / PostgreSQL ]
+                                        │
+                                        ▼
+           [ React 18 + TypeScript + Vite Dark Glass Workspace UI ]
 ```
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the Mermaid diagram and 16-table relational schema.
@@ -147,7 +171,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the Mermaid diagram and 16-
 │   ├── package.json
 │   └── src/
 ├── docs/
-│   ├── screenshots/                # 6 curated main feature screenshots
+│   ├── screenshots/                # Platform feature screenshots
 │   ├── ARCHITECTURE.md
 │   ├── DEVELOPMENT_NOTES.md
 │   ├── PROJECT_OVERVIEW.md
