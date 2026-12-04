@@ -214,4 +214,4 @@ test.bat
 
 MIT License — see [LICENSE](LICENSE).
 
-Sample UI screenshots feature public benchmark excerpts from [COCO / Ultralytics COCO128](https://cocodataset.org/) (CC BY 4.0) and the [BBC News Dataset](https://huggingface.co/datasets/SetFit/bbc-news) (for non-commercial research/portfolio demonstration).
+This project uses and acknowledges public datasets from [COCO / Ultralytics COCO128](https://cocodataset.org/) (CC BY 4.0) and the [BBC News Dataset](https://huggingface.co/datasets/SetFit/bbc-news) for dataset testing, evaluation, and demonstration.
