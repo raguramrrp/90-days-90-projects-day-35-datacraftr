@@ -1,0 +1,5 @@
+text,label,split
+"Autonomous vehicle detected a cyclist near Marina Beach intersection in Chennai.",Traffic,train
+"Battery pack efficiency improved by 14 percent during highway evaluation.",Hardware,train
+"Pedestrian crossing signal malfunction reported on OMR corridor.",Traffic,val
+"Sensor calibration passed all thermal stress tests in Bengaluru lab.",Hardware,test

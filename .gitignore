@@ -1,0 +1,43 @@
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node & Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Local Storage, Test Datasets & Databases
+data/storage/
+data/uploads/
+data/exports/
+data/processed/
+data/real_world_test/
+*.db
+*.sqlite
+*.sqlite3
+
+# Raw high-res screenshots folder (excluded from git push)
+/screenshots/
+!docs/screenshots/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+playwright-report/
+test-results/
