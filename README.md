@@ -210,6 +210,8 @@ test.bat
 - Local SQLite is configured out of the box; switch `DATABASE_URL` to PostgreSQL for multi-worker concurrent production deployments.
 - Raw full-set screenshots in `/screenshots/` and local runtime files (`data/storage/`, `*.db`, `.env`) are excluded via `.gitignore`.
 
-## 12. License
+## 12. License & Attribution
 
 MIT License — see [LICENSE](LICENSE).
+
+Sample UI screenshots feature public benchmark excerpts from [COCO / Ultralytics COCO128](https://cocodataset.org/) (CC BY 4.0) and the [BBC News Dataset](https://huggingface.co/datasets/SetFit/bbc-news) (for non-commercial research/portfolio demonstration).
